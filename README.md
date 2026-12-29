@@ -173,7 +173,6 @@ Under **Settings → Transfer**, export or import a JSON file up to 256 KiB. If 
 <summary><strong>Version 1.0.0 test coverage and upgrades</strong></summary>
 
 - **Wear OS emulators, API 34.** Visual checks covered round displays at 192 × 192, 225 × 225 and 233 × 233 dp and a rectangular display at 204 × 228 dp, in English and Russian at 100% and 130% font scale.
-- **Xiaomi Watch 2.** Helper installation and the favorites layout were confirmed on a pre-release build. The final 1.0.0 APK has not been tested on physical hardware.
 - **Upgrades.** Public APKs use a dedicated release key. Android blocks in-place updates from development builds signed with a different key. Export your profiles and restore the original DNS in Diagnostics before removing an old build.
 
 </details>
