@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/cover-en.svg" width="100%" alt="WearDNS — Private DNS on your wrist. Home on Xiaomi Watch 2">
+  <img src="docs/media/cover-en.svg" width="100%" alt="WearDNS — Private DNS on your wrist. Home with Cloudflare active and two favorite shortcuts">
 </p>
 
 <p align="center">
@@ -23,13 +23,13 @@
 
 <p align="center">
   For phone installation, <strong>Helper</strong> includes the watch app.<br>
-  <a href="#installation-and-activation">Installation</a> · <a href="#user-guide">User guide</a> · <a href="https://github.com/KamidashiVM/WearDNS#readme">Русский</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
+  <a href="#installation-and-activation">Installation</a> · <a href="#user-guide">User guide</a> · <a href="#compatibility">Compatibility</a> · <a href="https://github.com/KamidashiVM/WearDNS#readme">Русский</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
 </p>
 
 ## On your wrist
 
 <p align="center">
-  <img src="docs/media/favorites-en.svg" width="32%" alt="Favorites on Xiaomi Watch 2, with controls to reorder profiles">
+  <img src="docs/media/favorites-en.svg" width="32%" alt="Favorites with controls to reorder or remove profiles">
   <img src="docs/media/settings-en.svg" width="32%" alt="Settings with auto switch, favorites and diagnostics">
   <img src="docs/media/diagnostics-en.svg" width="32%" alt="Diagnostics showing the current connection and a DNS check">
 </p>
@@ -40,7 +40,7 @@
 
 **Check and recover.** Tap the status to see the hostname, lookup time and Android’s Private DNS status. If the server stops responding, restore the last working profile. The watch keeps the last 20 changes.
 
-<sub>Home and Favorites were captured on Xiaomi Watch 2. Settings and Diagnostics were captured in a 233 × 233 dp Wear OS emulator. Screenshots show the Russian interface.</sub>
+<sub>All four screens were captured in WearDNS 1.0.0 on a round Wear OS emulator (API 34, 233 × 233 dp) with the app set to English.</sub>
 
 ## Installation and activation
 
@@ -150,15 +150,35 @@ Under **Settings → Transfer**, export or import a JSON file up to 256 KiB. If 
 
 ## Compatibility
 
-| | Requirements |
+| Component | Requirements and limitations |
 |---|---|
-| Watch | Wear OS on Android 11 or later, API 30+. Firmware must allow system DNS changes |
-| Phone | Android 11+ for installation and updates via Helper |
-| Networks | Wi-Fi and Bluetooth via phone. VPN, mobile, mixed and unknown routes keep the current DNS |
+| Watch | Wear OS on Android 11 or later (API 30+) with the `android.hardware.type.watch` feature. Firmware determines whether WearDNS can read and change Private DNS |
+| Phone | Android 11+ for installation and updates via Helper. Both devices must share a trusted Wi-Fi network. Enable wireless debugging on the watch during setup |
+| Networks | Auto switch requires an identifiable default route over Wi-Fi or Bluetooth via the phone. VPN, cellular, mixed and unknown routes keep the current DNS |
 | Profiles | DNS-over-TLS hostname, Android automatic mode or Private DNS off |
 | Interface | English and Russian, round and rectangular screens, rotary scrolling |
 
-[Device limitations](COMPATIBILITY.md) · [Build from source](#developer-build) · [Release notes](CHANGELOG.md)
+<details>
+<summary><strong>Firmware, connectivity and transfer limitations</strong></summary>
+
+- **Installation.** If mDNS discovery fails, enter the watch’s private IPv4 address and both ports manually in Helper.
+- **On-watch activation.** WearDNS must already be installed. The pairing dialog must stay active when switching apps. Use Helper if the firmware closes the dialog or blocks loopback connections to `127.0.0.1`.
+- **Auto switch.** If the firmware hides the phone proxy, WearDNS keeps the current DNS. Some devices restrict background service restarts.
+- **Transfer.** Use the system file picker or start a Bluetooth Classic (RFCOMM) transfer between paired devices. Recent Android versions require nearby device access for Bluetooth transfer.
+- **Tile.** A compatible Wear OS tile host is required. The layout adapts to the available space. All app features work without the tile.
+
+</details>
+
+<details>
+<summary><strong>Version 1.0.0 test coverage and upgrades</strong></summary>
+
+- **Wear OS emulators, API 34.** Visual checks covered round displays at 192 × 192, 225 × 225 and 233 × 233 dp and a rectangular display at 204 × 228 dp, in English and Russian at 100% and 130% font scale.
+- **Xiaomi Watch 2.** Helper installation and the favorites layout were confirmed on a pre-release build. The final 1.0.0 APK has not been tested on physical hardware.
+- **Upgrades.** Public APKs use a dedicated release key. Android blocks in-place updates from development builds signed with a different key. Export your profiles and restore the original DNS in Diagnostics before removing an old build.
+
+</details>
+
+[Build from source](#developer-build) · [Release notes](CHANGELOG.md)
 
 ## Developer build
 
@@ -170,6 +190,8 @@ The watch UI uses Wear Compose Material 3 and Navigation 3. The four project-loc
 Use JDK 17, Android SDK platform `platforms;android-37.0`, Build Tools 36.0.0 and the included Gradle wrapper. Set `ANDROID_HOME` or configure `sdk.dir` in a local `local.properties`.
 
 Build `:app:assembleRelease` and sign the watch APK. Supply that file to `:phone:assembleRelease -PsignedWatchApk=/path/to/WearDNS.apk` and sign the resulting Helper APK separately. Keep keys outside the project. Updates require compatible signing identities.
+
+The watch module has 22 JUnit 4 tests. DNS rule tests use a fake settings interface. Compose UI tests with Robolectric cover navigation, editing, localization and credits. Run them with the Gradle wrapper using `./gradlew :app:testDebugUnitTest`.
 
 </details>
 
