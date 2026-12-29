@@ -2,6 +2,13 @@ pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal()
 dependencyResolutionManagement {
     repositories {
         google()
+        def robolectricRepo = providers.gradleProperty('robolectricRepo').orNull
+        if (robolectricRepo) {
+            maven {
+                url = uri(robolectricRepo)
+                content { includeGroup 'org.robolectric' }
+            }
+        }
         mavenCentral()
         exclusiveContent {
             forRepository { maven { url = uri('https://jitpack.io') } }

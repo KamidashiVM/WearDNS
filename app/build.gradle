@@ -32,7 +32,8 @@ android {
         unitTests.includeAndroidResources = true
         unitTests.all {
             maxHeapSize = "2g"
-            systemProperty "robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2"
+            systemProperty "robolectric.dependency.repo.url", providers.gradleProperty('robolectricRepo')
+                .getOrElse('https://repo.maven.apache.org/maven2')
         }
     }
 }
