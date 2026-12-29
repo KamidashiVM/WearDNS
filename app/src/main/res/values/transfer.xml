@@ -1,0 +1,30 @@
+<resources>
+    <string name="tr_title">Profile transfer</string>
+    <string name="tr_file_out">Export JSON</string>
+    <string name="tr_file_in">Import JSON</string>
+    <string name="tr_phone_out">Send to Helper</string>
+    <string name="tr_phone_in">Receive from Helper</string>
+    <string name="tr_no_picker">No file picker. Use Helper over Bluetooth.</string>
+    <string name="tr_hint">Includes profiles, favorites and rules only. Save a copy before replacing your list.</string>
+    <string name="tr_saving">Saving…</string>
+    <string name="tr_done">Saved</string>
+    <string name="tr_sent">Sent to Helper</string>
+    <string name="tr_loaded">Profiles imported. Rules are off. DNS unchanged.</string>
+    <string name="tr_invalid">Cannot import. Check the file format, version and duplicate entries.</string>
+    <string name="tr_error">Could not save. Check free space and access.</string>
+    <string name="tr_import">Replace profiles?</string>
+    <string name="tr_pause">Pause and replace</string>
+    <string name="tr_apply">Replace</string>
+    <string name="tr_cancel">Cancel</string>
+    <string name="tr_summary">Added %1$d · changed %2$d · removed %3$d</string>
+    <string name="tr_change">Changes will replace the entire list, favorites and rules. DNS stays unchanged.</string>
+    <string name="tr_conflict">The configuration changed or could not be saved. Reopen the file.</string>
+    <string name="tr_new">New</string>
+    <string name="tr_changed">Changed</string>
+    <string name="tr_removed">Removed</string>
+    <string name="tr_unchanged">No changes</string>
+    <string name="tr_stars">Favorites</string>
+    <string name="tr_reading">Reading…</string>
+    <string name="tr_bluetooth">Use Bluetooth if the watch has no file picker.</string>
+    <string name="tr_file_size">File size limit is 256 KiB.</string>
+</resources>

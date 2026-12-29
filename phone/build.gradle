@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'ru.wear.dns.helper'
+    compileSdk { version = release(37) }
+    defaultConfig {
+        applicationId 'ru.wear.dns.helper'
+        minSdk 30
+        targetSdk 35
+        versionCode 5
+        versionName '1.0.0'
+    }
+    androidResources { noCompress += 'apk' }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies { implementation project(':activation') }
+
+// Only embed our own watch APK. Public releases require a signed watch build.
+['debug','release'].each { variant ->
+    def isDebug = variant == 'debug'
+    def apk = isDebug ? rootProject.file('app/build/outputs/apk/debug/app-debug.apk') :
+        rootProject.file(providers.gradleProperty('signedWatchApk').getOrElse('build/signed/WearDNS.apk'))
+    def output = layout.buildDirectory.dir("generated/watch/${variant}")
+    def stage = tasks.register("stage${variant.capitalize()}Watch", Copy) {
+        if (isDebug) dependsOn ':app:assembleDebug'
+        from(apk)
+        rename { 'WearDNS.apk' }
+        into(output)
+        inputs.file(apk)
+    }
+    android.sourceSets[variant].assets.srcDir(output.get().asFile)
+    tasks.matching {
+        it.name == "merge${variant.capitalize()}Assets" ||
+            (it.name.contains(variant.capitalize()) && it.name.toLowerCase(Locale.ROOT).contains('lint'))
+    }.configureEach { dependsOn stage }
+}

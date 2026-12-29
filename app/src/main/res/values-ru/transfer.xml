@@ -1,0 +1,30 @@
+<resources>
+    <string name="tr_title">Перенос профилей</string>
+    <string name="tr_file_out">Экспорт JSON</string>
+    <string name="tr_file_in">Импорт JSON</string>
+    <string name="tr_phone_out">Отправить в Helper</string>
+    <string name="tr_phone_in">Получить из Helper</string>
+    <string name="tr_no_picker">Нет выбора файлов. Используйте Helper по Bluetooth.</string>
+    <string name="tr_hint">Только профили, избранное и правила. Перед заменой сохраните копию.</string>
+    <string name="tr_saving">Сохранение…</string>
+    <string name="tr_done">Сохранено</string>
+    <string name="tr_sent">Отправлено в Helper</string>
+    <string name="tr_loaded">Профили перенесены. Правила выключены. DNS не менялся.</string>
+    <string name="tr_invalid">Не удалось прочитать файл. Проверьте формат, версию и дубликаты.</string>
+    <string name="tr_error">Не удалось сохранить. Проверьте доступ и свободное место.</string>
+    <string name="tr_import">Заменить профили?</string>
+    <string name="tr_pause">Остановить и заменить</string>
+    <string name="tr_apply">Заменить</string>
+    <string name="tr_cancel">Отмена</string>
+    <string name="tr_summary">Новых %1$d · изменено %2$d · удалено %3$d</string>
+    <string name="tr_change">Будут заменены весь список, избранное и назначения. DNS не изменится.</string>
+    <string name="tr_conflict">Настройки изменились или не сохранились. Откройте файл заново.</string>
+    <string name="tr_new">Новый</string>
+    <string name="tr_changed">Изменён</string>
+    <string name="tr_removed">Удалён</string>
+    <string name="tr_unchanged">Нет изменений</string>
+    <string name="tr_stars">Избранное</string>
+    <string name="tr_reading">Чтение…</string>
+    <string name="tr_bluetooth">Bluetooth подходит для часов без выбора файлов.</string>
+    <string name="tr_file_size">Размер файла до 256 КиБ.</string>
+</resources>

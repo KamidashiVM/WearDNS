@@ -1,0 +1,21 @@
+<resources>
+    <string name="bt_title">Перенос профилей</string>
+    <string name="bt_steps">На часах откройте «Настройки → Перенос». Сначала выберите направление и этот телефон. Устройства должны быть сопряжены по Bluetooth.</string>
+    <string name="bt_receive">Сохранить копию с часов</string>
+    <string name="bt_send">Отправить JSON на часы</string>
+    <string name="bt_close">Закрыть</string>
+    <string name="bt_busy">Передача…</string>
+    <string name="bt_pick_phone">Выберите телефон</string>
+    <string name="bt_pick_watch">Выберите часы</string>
+    <string name="bt_watch_help">Затем откройте «Перенос профилей» в Helper на телефоне.</string>
+    <string name="bt_device">Устройство</string>
+    <string name="bt_wait">Ожидание Helper</string>
+    <string name="bt_wait_hint">На телефоне выберите встречное действие и эти часы. Ожидание до 90 секунд.</string>
+    <string name="bt_cancel">Отмена</string>
+    <string name="bt_received">Файл получен</string>
+    <string name="bt_save">Сохранить JSON</string>
+    <string name="bt_done">Передача завершена</string>
+    <string name="bt_fail">Сбой передачи</string>
+    <string name="bt_hint">Разрешите доступ к устройствам поблизости, включите Bluetooth и выберите встречные действия. Размер файла до 256 КиБ.</string>
+    <string name="bt_again">Повторить</string>
+</resources>

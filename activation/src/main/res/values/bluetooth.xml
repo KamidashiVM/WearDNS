@@ -1,0 +1,21 @@
+<resources>
+    <string name="bt_title">Profile transfer</string>
+    <string name="bt_steps">On the watch open Settings → Transfer. Choose a direction and this phone first. Both devices must be paired over Bluetooth.</string>
+    <string name="bt_receive">Save a copy from the watch</string>
+    <string name="bt_send">Send a JSON file to the watch</string>
+    <string name="bt_close">Close</string>
+    <string name="bt_busy">Transferring…</string>
+    <string name="bt_pick_phone">Select phone</string>
+    <string name="bt_pick_watch">Select watch</string>
+    <string name="bt_watch_help">Then open Profile transfer in Helper on the phone.</string>
+    <string name="bt_device">Device</string>
+    <string name="bt_wait">Waiting for Helper</string>
+    <string name="bt_wait_hint">On your phone choose the opposite action and select this watch. Waiting up to 90 seconds.</string>
+    <string name="bt_cancel">Cancel</string>
+    <string name="bt_received">File received</string>
+    <string name="bt_save">Save JSON</string>
+    <string name="bt_done">Transfer complete</string>
+    <string name="bt_fail">Transfer failed</string>
+    <string name="bt_hint">Allow nearby devices, enable Bluetooth on both devices and select opposite directions. The file must be at most 256 KiB.</string>
+    <string name="bt_again">Try again</string>
+</resources>

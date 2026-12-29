@@ -1,0 +1,15 @@
+Lru/wear/dns/WearDns;
+Lru/wear/dns/MainActivity;
+Lru/wear/dns/MainActivityKt;
+Lru/wear/dns/StorageKt;
+Lru/wear/dns/ModelKt;
+Lru/wear/dns/Config;
+Lru/wear/dns/Ui;
+HSPLru/wear/dns/WearDns;->**(**)**
+HSPLru/wear/dns/MainActivity;->**(**)**
+HSPLru/wear/dns/MainActivityKt;->**(**)**
+HSPLru/wear/dns/Config;->**(**)**
+HSPLru/wear/dns/StorageKt;->loadConfig(**)**
+HSPLru/wear/dns/ModelKt;->**(**)**
+HPLru/wear/dns/SystemDns;->**(**)**
+HPLru/wear/dns/NetworkKt;->**(**)**
