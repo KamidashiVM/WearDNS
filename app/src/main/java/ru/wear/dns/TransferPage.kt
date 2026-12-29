@@ -9,6 +9,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.wear.compose.foundation.lazy.items
 import kotlinx.coroutines.*
 import ru.wear.activation.ProfileTransfer
@@ -28,6 +29,7 @@ private class Preview(val before: Config, val after: Config) {
 @Composable
 internal fun TransferPage(app: WearDns, back: () -> Unit) {
     val ctx = LocalContext.current
+    val strings = LocalResources.current
     val scope = rememberCoroutineScope()
     var preview by remember { mutableStateOf<Preview?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -85,20 +87,20 @@ internal fun TransferPage(app: WearDns, back: () -> Unit) {
     val pending = preview
     if (pending == null) {
         WatchList("transfer",back) {
-            item { PageTitle(ctx.getString(R.string.tr_title)) }
-            if (message != 0) item { Label(ctx.getString(message),MaterialTheme.typography.bodyMedium) }
+            item { PageTitle(strings.getString(R.string.tr_title)) }
+            if (message != 0) item { Label(strings.getString(message),MaterialTheme.typography.bodyMedium) }
             if (!busy) {
-                item { Label(ctx.getString(R.string.tr_hint)) }
-                item { DnsButton(ctx.getString(R.string.tr_file_out),symbol="↑") {
+                item { Label(strings.getString(R.string.tr_hint)) }
+                item { DnsButton(strings.getString(R.string.tr_file_out),symbol="↑") {
                     runCatching { create.launch("WearDNS.json") }.onFailure { message = R.string.tr_no_picker }
                 } }
-                item { DnsButton(ctx.getString(R.string.tr_file_in),symbol="↓") {
+                item { DnsButton(strings.getString(R.string.tr_file_in),symbol="↓") {
                     runCatching { pick.launch(arrayOf("*/*")) }.onFailure { message = R.string.tr_no_picker }
                 } }
-                item { Label(ctx.getString(R.string.tr_bluetooth)) }
-                item { DnsButton(ctx.getString(R.string.tr_phone_out),symbol="↑") { transfer(true) } }
-                item { DnsButton(ctx.getString(R.string.tr_phone_in),symbol="↓") { transfer(false) } }
-                item { Label(ctx.getString(R.string.tr_file_size)) }
+                item { Label(strings.getString(R.string.tr_bluetooth)) }
+                item { DnsButton(strings.getString(R.string.tr_phone_out),symbol="↑") { transfer(true) } }
+                item { DnsButton(strings.getString(R.string.tr_phone_in),symbol="↓") { transfer(false) } }
+                item { Label(strings.getString(R.string.tr_file_size)) }
             }
         }
         return
@@ -106,22 +108,22 @@ internal fun TransferPage(app: WearDns, back: () -> Unit) {
 
     BackHandler { if (!busy) preview = null }
     val c = pending.after
-    fun rule(id: String) = c.profile(id)?.let(ctx::title) ?: ctx.getString(R.string.unchanged)
+    fun rule(id: String) = c.profile(id)?.let(ctx::title) ?: strings.getString(R.string.unchanged)
     WatchList("preview") {
-        item { PageTitle(ctx.getString(R.string.tr_import)) }
-        item { Label(ctx.getString(R.string.tr_summary,pending.added.size,pending.changed.size,pending.removed.size)) }
-        item { Label(ctx.getString(R.string.tr_change),MaterialTheme.typography.bodySmall,warning) }
-        item { Label(ctx.getString(R.string.wifi) + " · " + rule(c.wifi)) }
-        item { Label(ctx.getString(R.string.bt) + " · " + rule(c.bt)) }
-        item { Label(ctx.getString(R.string.tr_stars) + " · " + c.favorites().joinToString { ctx.title(it) }.ifEmpty { "—" }) }
+        item { PageTitle(strings.getString(R.string.tr_import)) }
+        item { Label(strings.getString(R.string.tr_summary,pending.added.size,pending.changed.size,pending.removed.size)) }
+        item { Label(strings.getString(R.string.tr_change),MaterialTheme.typography.bodySmall,warning) }
+        item { Label(strings.getString(R.string.wifi) + " · " + rule(c.wifi)) }
+        item { Label(strings.getString(R.string.bt) + " · " + rule(c.bt)) }
+        item { Label(strings.getString(R.string.tr_stars) + " · " + c.favorites().joinToString { ctx.title(it) }.ifEmpty { "—" }) }
         for ((type,list) in listOf(R.string.tr_new to pending.added,R.string.tr_changed to pending.changed,
             R.string.tr_removed to pending.removed)) {
-            if (list.isNotEmpty()) item { Label(ctx.getString(type),MaterialTheme.typography.bodyMedium,mint) }
+            if (list.isNotEmpty()) item { Label(strings.getString(type),MaterialTheme.typography.bodyMedium,mint) }
             items(list,key={ "$type-${it.id}" },contentType={ "transfer" }) { p -> Label(ctx.title(p) + " · " + ctx.dnsName(p.dns)) }
         }
-        if (busy) item { Label(ctx.getString(R.string.tr_saving)) }
+        if (busy) item { Label(strings.getString(R.string.tr_saving)) }
         else {
-            item { DnsButton(ctx.getString(if (pending.before.enabled) R.string.tr_pause else R.string.tr_apply),symbol="✓") {
+            item { DnsButton(strings.getString(if (pending.before.enabled) R.string.tr_pause else R.string.tr_apply),symbol="✓") {
                 runWork(R.string.tr_saving,R.string.tr_error) {
                     app.importProfiles(pending.before,c).join()
                     val now = app.state.value.config
@@ -129,7 +131,7 @@ internal fun TransferPage(app: WearDns, back: () -> Unit) {
                     if (!now.enabled && pending.matches(now)) R.string.tr_loaded else R.string.tr_conflict
                 }
             } }
-            item { DnsButton(ctx.getString(R.string.tr_cancel)) { preview = null } }
+            item { DnsButton(strings.getString(R.string.tr_cancel)) { preview = null } }
         }
     }
 }

@@ -5,7 +5,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalScrollCaptureInProgress
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
@@ -52,7 +52,7 @@ internal fun WatchList(
     state: TransformingLazyColumnState = rememberWatchListState(),
     content: TransformingLazyColumnScope.() -> Unit
 ) {
-    val ctx = LocalContext.current
+    val strings = LocalResources.current
     val display = LocalConfiguration.current
     val padding = if (display.isScreenRound) ScreenScaffoldDefaults.contentPadding
         else PaddingValues(horizontal = 10.dp, vertical = 6.dp)
@@ -70,7 +70,7 @@ internal fun WatchList(
                 ) {
                     content()
                     if (back != null) item(contentType = "return") {
-                        DnsButton(ctx.getString(R.string.back), flat = true, press = back)
+                        DnsButton(strings.getString(R.string.back), flat = true, press = back)
                     }
                 }
             }
@@ -116,7 +116,7 @@ internal fun TransformingLazyColumnItemScope.DnsButton(
         }
         return
     }
-    val edit = if (hold != null) LocalContext.current.getString(R.string.edit) else null
+    val edit = if (hold != null) LocalResources.current.getString(R.string.edit) else null
     if (symbol.isEmpty() && !selected && detail.isEmpty()) {
         FilledTonalButton(onClick=press, onLongClick=hold, onLongClickLabel=edit,
             modifier=action, transformation=transformation) {

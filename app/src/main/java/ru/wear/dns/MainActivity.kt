@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -31,7 +32,8 @@ import ru.wear.activation.PairActivity
 @Composable
 internal fun <T> WearDns.observe(select: (Ui) -> T): State<T> {
     val flow = remember(this, select) { state.map(select).distinctUntilChanged() }
-    return flow.collectAsStateWithLifecycle(initialValue = select(state.value))
+    val initial = remember(flow) { select(state.value) }
+    return flow.collectAsStateWithLifecycle(initialValue = initial)
 }
 
 class MainActivity : ComponentActivity() {
@@ -100,14 +102,14 @@ private fun Feedback(app: WearDns) {
 
 @Composable
 private fun Dashboard(app: WearDns, start: String?, activate: () -> Unit) {
-    val ctx = LocalContext.current
+    val strings = LocalResources.current
     val ready by app.observe { it.ready && it.status != R.string.loading }
     if (!ready) {
         val status by app.observe { it.status }
         WatchList("loading") {
             item { PageTitle("WearDNS") }
-            item { Label(ctx.getString(status)) }
-            if (status != R.string.loading) item { DnsButton(ctx.getString(R.string.retry)) { app.refresh() } }
+            item { Label(strings.getString(status)) }
+            if (status != R.string.loading) item { DnsButton(strings.getString(R.string.retry)) { app.refresh() } }
         }
         return
     }
@@ -175,11 +177,11 @@ internal fun Int.queryFailed() = this == R.string.failed || this == R.string.tim
 
 @Composable
 private fun LanguagePage(app: WearDns, back: () -> Unit) {
-    val ctx = LocalContext.current
+    val strings = LocalResources.current
     val language by app.observe { it.config.language }
     WatchList("language", back) {
-        item { PageTitle(ctx.getString(R.string.language)) }
-        for ((code,title) in listOf("" to ctx.getString(R.string.system),"ru" to "Русский","en" to "English")) {
+        item { PageTitle(strings.getString(R.string.language)) }
+        for ((code,title) in listOf("" to strings.getString(R.string.system),"ru" to "Русский","en" to "English")) {
             item { DnsButton(title,selected=language==code) { app.edit { it.copy(language=code) } } }
         }
     }
@@ -188,36 +190,37 @@ private fun LanguagePage(app: WearDns, back: () -> Unit) {
 @Composable
 private fun DiagnosticsPage(app: WearDns, activate: () -> Unit, select: (Dns, Boolean) -> Unit, back: () -> Unit) {
     val ctx = LocalContext.current
+    val strings = LocalResources.current
     val s by app.state.collectAsStateWithLifecycle()
     val c = s.config
     WatchList("info", back) {
-        item { PageTitle(ctx.getString(R.string.diagnostics)) }
-        item { Label(ctx.getString(s.status),MaterialTheme.typography.bodyMedium,if (s.status.queryFailed()) warning else MaterialTheme.colorScheme.onBackground) }
+        item { PageTitle(strings.getString(R.string.diagnostics)) }
+        item { Label(strings.getString(s.status),MaterialTheme.typography.bodyMedium,if (s.status.queryFailed()) warning else MaterialTheme.colorScheme.onBackground) }
         if (!s.allowed) {
-            item { DnsButton(ctx.getString(R.string.activate),ctx.getString(R.string.setup),press=activate) }
-            item { Label(ctx.getString(R.string.permission),MaterialTheme.typography.bodySmall,warning) }
-            item { Label(ctx.getString(R.string.package_id)) }
-            item { DnsButton(ctx.getString(R.string.check_access)) { app.refresh() } }
-        } else if (s.dns == null) item { DnsButton(ctx.getString(R.string.retry)) { app.refresh() } }
-        if (s.status==R.string.working && s.elapsed != null) item { Label(ctx.getString(R.string.time_ms,s.elapsed),MaterialTheme.typography.bodyMedium,mint) }
+            item { DnsButton(strings.getString(R.string.activate),strings.getString(R.string.setup),press=activate) }
+            item { Label(strings.getString(R.string.permission),MaterialTheme.typography.bodySmall,warning) }
+            item { Label(strings.getString(R.string.package_id)) }
+            item { DnsButton(strings.getString(R.string.check_access)) { app.refresh() } }
+        } else if (s.dns == null) item { DnsButton(strings.getString(R.string.retry)) { app.refresh() } }
+        if (s.status==R.string.working && s.elapsed != null) item { Label(strings.getString(R.string.time_ms,s.elapsed),MaterialTheme.typography.bodyMedium,mint) }
         if (s.dns != null && s.pendingDns == null && s.status != R.string.checking) item {
-            DnsButton(ctx.getString(R.string.check),ctx.getString(R.string.query)) { app.checkDns() }
+            DnsButton(strings.getString(R.string.check),strings.getString(R.string.query)) { app.checkDns() }
         }
-        item { Label(ctx.routeName(s.route) + "\n" + (s.dns?.let(ctx::dnsName) ?: ctx.getString(R.string.no_access))) }
+        item { Label(ctx.routeName(s.route) + "\n" + (s.dns?.let(ctx::dnsName) ?: strings.getString(R.string.no_access))) }
         if (s.route != Route.NONE && s.dns != null) item {
-            Label(ctx.getString(if (s.secure) R.string.active_mode else R.string.inactive_mode),MaterialTheme.typography.bodyExtraSmall,
+            Label(strings.getString(if (s.secure) R.string.active_mode else R.string.inactive_mode),MaterialTheme.typography.bodyExtraSmall,
                 if (s.secure) mint else muted)
         }
-        item { Label(ctx.getString(R.string.hint),MaterialTheme.typography.bodyExtraSmall) }
+        item { Label(strings.getString(R.string.hint),MaterialTheme.typography.bodyExtraSmall) }
         if (s.canChange()) {
             c.lastGood(s.route)?.takeUnless { s.dns?.matches(it) == true }?.let { dns ->
-                item { DnsButton(ctx.getString(R.string.last_good),ctx.dnsName(dns)) { select(dns,false) } }
+                item { DnsButton(strings.getString(R.string.last_good),ctx.dnsName(dns)) { select(dns,false) } }
             }
             c.previous?.let { dns -> item {
-                DnsButton(ctx.getString(R.string.restore),ctx.dnsName(dns)) { select(dns,true) }
+                DnsButton(strings.getString(R.string.restore),ctx.dnsName(dns)) { select(dns,true) }
             } }
             c.original?.let { dns -> item {
-                DnsButton(ctx.getString(R.string.original),ctx.dnsName(dns)) { select(dns,true) }
+                DnsButton(strings.getString(R.string.original),ctx.dnsName(dns)) { select(dns,true) }
             } }
         }
     }
@@ -226,39 +229,40 @@ private fun DiagnosticsPage(app: WearDns, activate: () -> Unit, select: (Dns, Bo
 @Composable
 private fun RulesPage(app: WearDns, open: (String) -> Unit, back: () -> Unit) {
     val ctx = LocalContext.current
+    val strings = LocalResources.current
     val s by app.state.collectAsStateWithLifecycle()
     val c = s.config
     WatchList("rules", back) {
-        item { PageTitle(ctx.getString(R.string.rules)) }
+        item { PageTitle(strings.getString(R.string.rules)) }
         item { Label(ctx.routeName(s.route, compact = true) + " · " + s.ruleTitle(ctx)) }
-        if (s.running) item { Label(ctx.getString(R.string.rules_running),MaterialTheme.typography.bodyExtraSmall,mint) }
-        if (c.enabled && !s.running) item { Label(ctx.getString(R.string.service_blocked),MaterialTheme.typography.bodyExtraSmall,warning) }
-        s.pauseReason?.let { reason -> item { Label(ctx.getString(reason),MaterialTheme.typography.bodySmall,warning) } }
-        item { DnsButton(ctx.getString(R.string.wifi),c.profile(c.wifi)?.let(ctx::title) ?: ctx.getString(R.string.unchanged)) { open("wifi") } }
-        item { DnsButton(ctx.getString(R.string.bt),c.profile(c.bt)?.let(ctx::title) ?: ctx.getString(R.string.unchanged)) { open("bt") } }
-        item { Label(ctx.getString(R.string.explain),MaterialTheme.typography.bodyExtraSmall) }
-        if (c.bt==AUTO || c.wifi==AUTO) item { Label(ctx.getString(R.string.insecure),MaterialTheme.typography.bodyExtraSmall,warning) }
-        if (!s.canChange()) item { DnsButton(ctx.getString(s.issue())) { open("info") } }
+        if (s.running) item { Label(strings.getString(R.string.rules_running),MaterialTheme.typography.bodyExtraSmall,mint) }
+        if (c.enabled && !s.running) item { Label(strings.getString(R.string.service_blocked),MaterialTheme.typography.bodyExtraSmall,warning) }
+        s.pauseReason?.let { reason -> item { Label(strings.getString(reason),MaterialTheme.typography.bodySmall,warning) } }
+        item { DnsButton(strings.getString(R.string.wifi),c.profile(c.wifi)?.let(ctx::title) ?: strings.getString(R.string.unchanged)) { open("wifi") } }
+        item { DnsButton(strings.getString(R.string.bt),c.profile(c.bt)?.let(ctx::title) ?: strings.getString(R.string.unchanged)) { open("bt") } }
+        item { Label(strings.getString(R.string.explain),MaterialTheme.typography.bodyExtraSmall) }
+        if (c.bt==AUTO || c.wifi==AUTO) item { Label(strings.getString(R.string.insecure),MaterialTheme.typography.bodyExtraSmall,warning) }
+        if (!s.canChange()) item { DnsButton(strings.getString(s.issue())) { open("info") } }
         else if (!s.running || c.manual != null) item {
             val action = when {
                 c.manual != null -> R.string.resume_rules
                 c.enabled || s.pauseReason == R.string.external -> R.string.resume
                 else -> R.string.enable
             }
-            DnsButton(ctx.getString(action),symbol="▶") { app.auto(true); back() }
+            DnsButton(strings.getString(action),symbol="▶") { app.auto(true); back() }
         }
-        if (c.enabled) item { DnsButton(ctx.getString(R.string.disable),ctx.getString(R.string.keep)) { app.auto(false); back() } }
+        if (c.enabled) item { DnsButton(strings.getString(R.string.disable),strings.getString(R.string.keep)) { app.auto(false); back() } }
         c.history.firstOrNull()?.let { event ->
-            item { Label(ctx.getString(R.string.last_event),MaterialTheme.typography.bodyMedium,mint) }
+            item { Label(strings.getString(R.string.last_event),MaterialTheme.typography.bodyMedium,mint) }
             item { EventRow(c, event) }
         }
-        item { DnsButton(ctx.getString(R.string.history)) { open("history") } }
+        item { DnsButton(strings.getString(R.string.history)) { open("history") } }
     }
 }
 
 @Composable
 private fun AssignmentPage(app: WearDns, page: String, back: () -> Unit) {
-    val ctx = LocalContext.current
+    val strings = LocalResources.current
     val wifi = page == "wifi"
     val profiles by app.observe { it.config.profiles }
     val id by app.observe { if (wifi) it.config.wifi else it.config.bt }
@@ -267,8 +271,8 @@ private fun AssignmentPage(app: WearDns, page: String, back: () -> Unit) {
         back()
     }
     WatchList(page, back) {
-        item { PageTitle(ctx.getString(if (wifi) R.string.wifi else R.string.bt)) }
-        item { DnsButton(ctx.getString(R.string.unchanged),selected=id==KEEP) { assign(KEEP) } }
+        item { PageTitle(strings.getString(if (wifi) R.string.wifi else R.string.bt)) }
+        item { DnsButton(strings.getString(R.string.unchanged),selected=id==KEEP) { assign(KEEP) } }
         items(profiles, key={ it.id },contentType={ "profile" }) { p -> ProfileButton(p,id==p.id) { assign(p.id) } }
     }
 }

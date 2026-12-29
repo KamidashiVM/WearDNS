@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -34,20 +35,20 @@ internal fun TransformingLazyColumnItemScope.ProfileButton(p: Profile, selected:
 @Composable
 internal fun ProfilesPage(app: WearDns, page: String, open: (String) -> Unit, editor: (String) -> Unit,
                           select: (Dns) -> Unit, back: () -> Unit) {
-    val ctx = LocalContext.current
+    val strings = LocalResources.current
     val profiles by app.observe { it.config.profiles }
     val current by app.observe { it.pendingDns ?: it.dns }
     val canWrite by app.observe { it.canChange() }
     val managing = page == "manage"
     val editable = managing || !canWrite
     WatchList(page, back) {
-        item { PageTitle(ctx.getString(if (managing) R.string.manage else R.string.all_profiles)) }
-        if (!managing) item { DnsButton(ctx.getString(R.string.manage),symbol="≡") { open("manage") } }
-        item { DnsButton(ctx.getString(R.string.add),symbol="+") { editor("") } }
-        if (managing) item { DnsButton(ctx.getString(R.string.favorites),symbol="☆") { open("favorites") } }
-        if (!canWrite) item { DnsButton(ctx.getString(R.string.grant),ctx.getString(R.string.edit_only),
+        item { PageTitle(strings.getString(if (managing) R.string.manage else R.string.all_profiles)) }
+        if (!managing) item { DnsButton(strings.getString(R.string.manage),symbol="≡") { open("manage") } }
+        item { DnsButton(strings.getString(R.string.add),symbol="+") { editor("") } }
+        if (managing) item { DnsButton(strings.getString(R.string.favorites),symbol="☆") { open("favorites") } }
+        if (!canWrite) item { DnsButton(strings.getString(R.string.grant),strings.getString(R.string.edit_only),
             symbol="!", tint=warning) { open("info") } }
-        else item { Label(ctx.getString(if (managing) R.string.tap_edit else R.string.hold),MaterialTheme.typography.bodyExtraSmall) }
+        else item { Label(strings.getString(if (managing) R.string.tap_edit else R.string.hold),MaterialTheme.typography.bodyExtraSmall) }
         items(profiles, key={ it.id },contentType={ "profile" }) { p ->
             ProfileButton(p, current?.matches(p.dns) == true, if (editable) null else ({ editor(p.id) })) {
                 if (editable) editor(p.id) else select(p.dns)
@@ -74,6 +75,7 @@ private fun <T> List<T>.moveUp(entry: T): List<T> {
 @Composable
 internal fun FavoritesPage(app: WearDns, back: () -> Unit) {
     val ctx = LocalContext.current
+    val strings = LocalResources.current
     val c by app.observe { it.config }
     val favorites = remember(c.profiles,c.favoriteOrder) { c.favorites() }
     val others = remember(c.profiles) { c.profiles.filterNot { it.star } }
@@ -83,7 +85,7 @@ internal fun FavoritesPage(app: WearDns, back: () -> Unit) {
     if (replacing != null) {
         BackHandler { candidate = "" }
         WatchList("replace", { candidate = "" }) {
-            item { PageTitle(ctx.getString(R.string.replace_favorite)) }
+            item { PageTitle(strings.getString(R.string.replace_favorite)) }
             item { Label(ctx.title(replacing),MaterialTheme.typography.bodyMedium,MaterialTheme.colorScheme.onBackground) }
             items(favorites, key={ it.id },contentType={ "profile" }) { old ->
                 ProfileButton(old) {
@@ -95,24 +97,24 @@ internal fun FavoritesPage(app: WearDns, back: () -> Unit) {
         return
     }
     WatchList("favorites",back,state) {
-        item { PageTitle(ctx.getString(R.string.favorites)) }
-        item { Label(ctx.getString(R.string.limit),MaterialTheme.typography.bodyExtraSmall) }
+        item { PageTitle(strings.getString(R.string.favorites)) }
+        item { Label(strings.getString(R.string.limit),MaterialTheme.typography.bodyExtraSmall) }
         itemsIndexed(favorites, key={ _, p -> p.id },contentType={ _, _ -> "favorite" }) { index, p ->
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Label("${index + 1} · ${ctx.title(p)}",MaterialTheme.typography.labelMedium,colors[p.color])
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (index > 0) FavoriteAction("↑",ctx.getString(R.string.up) + " · " + ctx.title(p)) {
+                    if (index > 0) FavoriteAction("↑",strings.getString(R.string.up) + " · " + ctx.title(p)) {
                         app.edit { config ->
                             config.withFavorites(config.favorites().map { it.id }.moveUp(p.id))
                         }
                     }
-                    FavoriteAction("−",ctx.getString(R.string.unfavorite) + " · " + ctx.title(p)) {
+                    FavoriteAction("−",strings.getString(R.string.unfavorite) + " · " + ctx.title(p)) {
                         app.edit { config -> config.withFavorites(config.favorites().map { it.id } - p.id) }
                     }
                 }
             }
         }
-        item { Label(ctx.getString(if (favorites.size < 3) R.string.add_favorite else R.string.full),MaterialTheme.typography.bodySmall,mint) }
+        item { Label(strings.getString(if (favorites.size < 3) R.string.add_favorite else R.string.full),MaterialTheme.typography.bodySmall,mint) }
         items(others, key={ it.id },contentType={ "profile" }) { p ->
             ProfileButton(p) {
                 if (favorites.size >= 3) candidate = p.id else app.edit { it.changeFavorite(p.id) }
@@ -145,6 +147,7 @@ private fun Field(label: String, text: String, host: Boolean = false, error: Str
 @Composable
 internal fun EditorPage(app: WearDns, id: String, back: () -> Unit) {
     val ctx = LocalContext.current
+    val strings = LocalResources.current
     val c by app.observe { it.config }
     val old = c.profile(id)
     val custom = old == null || old.dns.mode == STRICT
@@ -175,21 +178,21 @@ internal fun EditorPage(app: WearDns, id: String, back: () -> Unit) {
         return
     }
     WatchList("edit",back,list) {
-        item { PageTitle(ctx.getString(if (old == null) R.string.new_profile else R.string.profile)) }
+        item { PageTitle(strings.getString(if (old == null) R.string.new_profile else R.string.profile)) }
         if (custom) {
             item {
-                val error = if (attempted && name.isBlank()) ctx.getString(R.string.enter_name) else null
-                Field(ctx.getString(R.string.name),name,error=error) { name=it.take(32) }
+                val error = if (attempted && name.isBlank()) strings.getString(R.string.enter_name) else null
+                Field(strings.getString(R.string.name),name,error=error) { name=it.take(32) }
             }
             item {
-                val error = if (attempted || host.isNotEmpty()) domainIssue?.let { ctx.getString(it) } else null
-                Field(ctx.getString(R.string.domain),host,true,error) { host=it }
+                val error = if (attempted || host.isNotEmpty()) domainIssue?.let { strings.getString(it) } else null
+                Field(strings.getString(R.string.domain),host,true,error) { host=it }
             }
         } else item { Label(ctx.title(requireNotNull(old)),MaterialTheme.typography.labelMedium,MaterialTheme.colorScheme.onBackground) }
         for (group in colors.indices.chunked(3)) item {
             Row(horizontalArrangement=Arrangement.Center) {
                 group.forEach { index ->
-                    val desc = ctx.getString(R.string.color,index+1)
+                    val desc = strings.getString(R.string.color,index+1)
                     Box(Modifier.size(48.dp).clip(CircleShape)
                         .semantics { contentDescription=desc; selected=color==index }
                         .clickable(role=Role.RadioButton) { color=index }
@@ -200,14 +203,14 @@ internal fun EditorPage(app: WearDns, id: String, back: () -> Unit) {
                 }
             }
         }
-        item { DnsButton(ctx.getString(R.string.icon),symbol=marks[icon],tint=colors[color]) { icon=(icon+1)%marks.size } }
-        item { DnsButton(ctx.getString(R.string.tile),ctx.getString(R.string.limit),star,"☆") { star=!star } }
+        item { DnsButton(strings.getString(R.string.icon),symbol=marks[icon],tint=colors[color]) { icon=(icon+1)%marks.size } }
+        item { DnsButton(strings.getString(R.string.tile),strings.getString(R.string.limit),star,"☆") { star=!star } }
         if (full) {
-            item { Label(ctx.getString(R.string.replace_favorite),MaterialTheme.typography.bodySmall,warning) }
+            item { Label(strings.getString(R.string.replace_favorite),MaterialTheme.typography.bodySmall,warning) }
             items(favorites,key={ it.id },contentType={ "profile" }) { p -> ProfileButton(p,p.id==swap) { swap=p.id } }
         }
         if (!full || favorites.any { it.id==swap }) item {
-            DnsButton(ctx.getString(R.string.save),symbol="✓") {
+            DnsButton(strings.getString(R.string.save),symbol="✓") {
                 if (name.isBlank() || domainIssue != null) {
                     attempted=true
                     scope.launch { list.scrollToItem(if (name.isBlank()) 1 else 2) }
@@ -231,7 +234,7 @@ internal fun EditorPage(app: WearDns, id: String, back: () -> Unit) {
             }
         }
         if (old != null && old.id != c.profiles.firstOrNull()?.id) item {
-            DnsButton(ctx.getString(R.string.up),symbol="↑") {
+            DnsButton(strings.getString(R.string.up),symbol="↑") {
                 app.edit { config ->
                     val current = config.profile(id) ?: return@edit config
                     val order = config.favorites().map { it.id }
@@ -240,7 +243,7 @@ internal fun EditorPage(app: WearDns, id: String, back: () -> Unit) {
             }
         }
         if (old != null && custom) item {
-            DnsButton(ctx.getString(R.string.delete),symbol="×",tint=warning) { deleting=true }
+            DnsButton(strings.getString(R.string.delete),symbol="×",tint=warning) { deleting=true }
         }
     }
 }
@@ -248,10 +251,11 @@ internal fun EditorPage(app: WearDns, id: String, back: () -> Unit) {
 @Composable
 private fun DeletePage(app: WearDns, c: Config, profile: Profile, cancel: () -> Unit, done: () -> Unit) {
     val ctx = LocalContext.current
+    val strings = LocalResources.current
     val id = profile.id
     val assigned = listOfNotNull(
-        ctx.getString(R.string.wifi).takeIf { id==c.wifi },
-        ctx.getString(R.string.bt).takeIf { id==c.bt }
+        strings.getString(R.string.wifi).takeIf { id==c.wifi },
+        strings.getString(R.string.bt).takeIf { id==c.bt }
     )
     var replacement by rememberSaveable { mutableStateOf<String?>(null) }
     val choice = replacement
@@ -262,22 +266,22 @@ private fun DeletePage(app: WearDns, c: Config, profile: Profile, cancel: () -> 
         scope.launch { list.scrollToItem(0) }
     }
     WatchList("delete",cancel,list) {
-        item { Label(ctx.getString(R.string.delete_profile,ctx.title(profile)),MaterialTheme.typography.titleSmall,warning) }
+        item { Label(strings.getString(R.string.delete_profile,ctx.title(profile)),MaterialTheme.typography.titleSmall,warning) }
         if (assigned.isNotEmpty()) {
-            item { Label(ctx.getString(R.string.replace_rule,assigned.joinToString(" · "))) }
+            item { Label(strings.getString(R.string.replace_rule,assigned.joinToString(" · "))) }
             if (choice != null) item {
-                Label(c.profile(choice)?.let(ctx::title) ?: ctx.getString(R.string.unchanged),MaterialTheme.typography.bodyMedium,mint)
+                Label(c.profile(choice)?.let(ctx::title) ?: strings.getString(R.string.unchanged),MaterialTheme.typography.bodyMedium,mint)
             }
         }
         if (assigned.isEmpty() || choice != null) item {
-            DnsButton(ctx.getString(R.string.confirm),symbol="×",tint=warning) {
+            DnsButton(strings.getString(R.string.confirm),symbol="×",tint=warning) {
                 app.edit { config -> config.remove(id,choice ?: KEEP) }
                 done()
             }
         }
-        item { DnsButton(ctx.getString(R.string.cancel_delete),press=cancel) }
+        item { DnsButton(strings.getString(R.string.cancel_delete),press=cancel) }
         if (assigned.isNotEmpty()) {
-            item { DnsButton(ctx.getString(R.string.unchanged),selected=choice==KEEP) { choose(KEEP) } }
+            item { DnsButton(strings.getString(R.string.unchanged),selected=choice==KEEP) { choose(KEEP) } }
             items(c.profiles.filterNot { it.id==id },key={ it.id },contentType={ "profile" }) { p ->
                 ProfileButton(p,choice==p.id) { choose(p.id) }
             }

@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
@@ -68,6 +69,7 @@ internal fun PrimaryPages(
 @Composable
 private fun TransformingLazyColumnItemScope.DnsSummary(s: Ui, name: String, onDetails: () -> Unit) {
     val ctx = LocalContext.current
+    val strings = LocalResources.current
     val spec = LocalTransform.current
     val config = LocalConfiguration.current
     val compact = config.screenWidthDp / config.fontScale < 180
@@ -88,7 +90,7 @@ private fun TransformingLazyColumnItemScope.DnsSummary(s: Ui, name: String, onDe
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
             .transformedHeight(this,spec)
             .minimumVerticalContentPadding(if (config.isScreenRound) ListHeaderDefaults.minimumTopListContentPadding else 0.dp)
-            .semantics { onClick(label = ctx.getString(R.string.diagnostics), action = null) },
+            .semantics { onClick(label = strings.getString(R.string.diagnostics), action = null) },
         transformation = SurfaceTransformation(spec)
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -101,7 +103,7 @@ private fun TransformingLazyColumnItemScope.DnsSummary(s: Ui, name: String, onDe
             Text(name, modifier=Modifier.padding(horizontal=safeInset),
                 style=titleStyle, color=MaterialTheme.colorScheme.onBackground,
                 textAlign=TextAlign.Center, maxLines=3, overflow=TextOverflow.Ellipsis)
-            Label(ctx.getString(status),MaterialTheme.typography.bodySmall,color)
+            Label(strings.getString(status),MaterialTheme.typography.bodySmall,color)
         }
     }
 }
@@ -112,26 +114,27 @@ internal fun HomePage(
     activate: () -> Unit, select: (Dns, Boolean) -> Unit, retry: () -> Unit, settings: () -> Unit
 ) {
     val ctx = LocalContext.current
+    val strings = LocalResources.current
     val c = s.config
     val target = s.pendingDns ?: s.dns
     val active = remember(c.profiles,target) { c.current(target) }
-    val title = active?.let(ctx::title) ?: target?.let(ctx::dnsName) ?: ctx.getString(R.string.unavailable)
+    val title = active?.let(ctx::title) ?: target?.let(ctx::dnsName) ?: strings.getString(R.string.unavailable)
     val favorites = remember(c.profiles,c.favoriteOrder,active?.id) {
         c.favorites().filterNot { it.id == active?.id }
     }
     WatchList("home",state=list) {
         item(key = "summary",contentType = "summary") { DnsSummary(s,title) { open("info") } }
         if (!s.allowed) {
-            item { DnsButton(ctx.getString(R.string.activate),press=activate) }
+            item { DnsButton(strings.getString(R.string.activate),press=activate) }
         } else if (!s.canChange()) {
-            item { DnsButton(ctx.getString(R.string.diagnostics)) { open("info") } }
+            item { DnsButton(strings.getString(R.string.diagnostics)) { open("info") } }
         } else {
             if (s.pendingDns == null && (s.status.queryFailed() || s.status == R.string.write_error)) {
-                item { DnsButton(ctx.getString(R.string.retry),press=retry) }
+                item { DnsButton(strings.getString(R.string.retry),press=retry) }
                 val good = c.lastGood(s.route)?.takeUnless { s.dns?.matches(it) == true }
                 val recovery = good ?: c.previous?.takeUnless { s.dns?.matches(it) == true }
                 if (recovery != null) item {
-                    DnsButton(ctx.getString(if (good == null) R.string.restore else R.string.last_good),
+                    DnsButton(strings.getString(if (good == null) R.string.restore else R.string.last_good),
                         ctx.dnsName(recovery)) { select(recovery, good == null) }
                 }
             }
@@ -140,13 +143,13 @@ internal fun HomePage(
             }
         }
         item(key="catalog") {
-            DnsButton(ctx.getString(R.string.all_profiles),flat=true) { open("profiles") }
+            DnsButton(strings.getString(R.string.all_profiles),flat=true) { open("profiles") }
         }
         item(key="settings") {
             IconButton(onClick=settings,modifier=Modifier.size(48.dp)
                 .minimumVerticalContentPadding(if (LocalConfiguration.current.isScreenRound)
                     ButtonDefaults.minimumVerticalListContentPadding else 0.dp)) {
-                Icon(painterResource(R.drawable.ic_settings), contentDescription=ctx.getString(R.string.settings),
+                Icon(painterResource(R.drawable.ic_settings), contentDescription=strings.getString(R.string.settings),
                     tint=muted)
             }
         }
@@ -166,11 +169,11 @@ private val menu = listOf(
 
 @Composable
 private fun SettingsPage(list: TransformingLazyColumnState, open: (String) -> Unit, back: () -> Unit) {
-    val ctx = LocalContext.current
+    val strings = LocalResources.current
     val config = LocalConfiguration.current
     val compact = config.screenWidthDp / config.fontScale < 180
     WatchList("settings",state=list) {
-        item { PageTitle(ctx.getString(R.string.settings)) }
+        item { PageTitle(strings.getString(R.string.settings)) }
         items(menu,key={ it.page },contentType={ "setting" }) { item ->
             val spec = LocalTransform.current
             ChildButton(
@@ -181,11 +184,11 @@ private fun SettingsPage(list: TransformingLazyColumnState, open: (String) -> Un
                 transformation=SurfaceTransformation(spec),
                 contentPadding=PaddingValues(horizontal=if (compact) 6.dp else 10.dp, vertical=4.dp),
                 icon={ Icon(painterResource(item.icon), null, modifier=Modifier.size(18.dp), tint=muted) },
-                label={ Text(ctx.getString(item.label),style=if (compact) MaterialTheme.typography.labelSmall
+                label={ Text(strings.getString(item.label),style=if (compact) MaterialTheme.typography.labelSmall
                     else MaterialTheme.typography.labelMedium, maxLines=2, overflow=TextOverflow.Ellipsis) }
             )
         }
-        item { DnsButton(ctx.getString(R.string.back),flat=true,press=back) }
+        item { DnsButton(strings.getString(R.string.back),flat=true,press=back) }
     }
 }
 
