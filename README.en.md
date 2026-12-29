@@ -1,6 +1,6 @@
 # WearDNS 1.0.0
 
-[Русский](README.md) · [Compatibility](COMPATIBILITY.md) · [Licensing](LICENSING.md)
+[Русский](https://github.com/KamidashiVM/WearDNS#readme) · [Compatibility](COMPATIBILITY.md) · [Licensing](LICENSING.md)
 
 WearDNS manages system Private DNS on Wear OS watches running Android API 30 or later. Select a DNS-over-TLS hostname, use Android automatic mode, or disable Private DNS. Profiles, recovery snapshots and rules stay on the watch. Daily use requires no account or continuously connected helper.
 

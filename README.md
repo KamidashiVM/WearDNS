@@ -23,7 +23,7 @@
 
 <p align="center">
   Для установки с телефона достаточно <strong>Helper</strong>. Приложение часов уже внутри.<br>
-  <a href="ACTIVATION.ru.md">Установка</a> · <a href="README.ru.md">Руководство</a> · <a href="README.en.md">English</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
+  <a href="ACTIVATION.ru.md">Установка</a> · <a href="README.ru.md">Руководство</a> · <a href="https://github.com/KamidashiVM/WearDNS/tree/english#readme">English</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
 </p>
 
 ## На запястье
@@ -65,4 +65,4 @@
 
 ---
 
-Автор идеи — [KamidashiVM](https://github.com/KamidashiVM) · Разработчик — ChatGPT
+Автор идеи — [KamidashiVM](https://github.com/KamidashiVM) · Разработка — ChatGPT и [Codex](https://github.com/codex)
