@@ -8,4 +8,4 @@
 - Перенос профилей через JSON или сопряжённый телефон.
 - Интерфейс Wear Compose Material 3 на русском и английском языках.
 
-[Установка и активация](https://github.com/KamidashiVM/WearDNS#установка-и-активация) · [Совместимость](COMPATIBILITY.md)
+[Установка и активация](https://github.com/KamidashiVM/WearDNS#установка-и-активация) · [Совместимость](https://github.com/KamidashiVM/WearDNS#совместимость) · [Compatibility](https://github.com/KamidashiVM/WearDNS/tree/english#compatibility)
