@@ -23,7 +23,7 @@
 
 <p align="center">
   For phone installation, <strong>Helper</strong> includes the watch app.<br>
-  <a href="#installation-and-activation">Installation</a> · <a href="README.en.md">User guide</a> · <a href="https://github.com/KamidashiVM/WearDNS#readme">Русский</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
+  <a href="#installation-and-activation">Installation</a> · <a href="#user-guide">User guide</a> · <a href="https://github.com/KamidashiVM/WearDNS#readme">Русский</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
 </p>
 
 ## On your wrist
@@ -95,7 +95,58 @@ Public releases use a dedicated signing key. If the signatures differ, export pr
 </details>
 
 > [!IMPORTANT]
-> Before uninstalling, disable auto switch and restore the original DNS under **Settings → Diagnostics**. Uninstalling or revoking permission leaves the current system DNS in place.
+> Before uninstalling, disable auto switch and restore the original DNS under **Settings → Diagnostics**. Check that you can get online. Uninstalling or revoking permission leaves the current system DNS in place.
+
+## User guide
+
+Profiles, rules and recovery data stay on the watch. No account is required.
+
+<details>
+<summary><strong>Navigation, language and app details</strong></summary>
+
+Home shows the network, active DNS and check result. Swipe left from the right edge or tap the gear at the end of the list to open **Settings**. Swipe right to go back one level or exit from Home. Scroll with your finger or the crown.
+
+Choose English, Russian or the watch language in Settings. Your custom profile names stay the same. **Settings → About** shows the app version, build number, credits, DNS permission, license and version history offline.
+
+</details>
+
+<details>
+<summary><strong>Editing profiles and why Home may show only two shortcuts</strong></summary>
+
+Under **Settings → Favorites**, choose, replace or reorder up to three profiles. When one of the three is active, it appears at the top of Home. The other two appear as shortcuts. The active profile stays in Favorites. The tile adjusts the number of shortcuts to fit the screen. Tap its title to open WearDNS.
+
+To edit a profile without applying it, open **All profiles → Manage**. For DNS-over-TLS, enter just the hostname, without `https://`, a port or a path.
+
+</details>
+
+<details>
+<summary><strong>When auto switch applies a rule</strong></summary>
+
+Under **Settings → Auto switch**, assign profiles to Wi-Fi and Bluetooth and enable the rules. WearDNS waits until the watch has used the same default route for three seconds. The Bluetooth rule requires an internet connection through the phone. Pairing alone won’t trigger it.
+
+A manual choice stays in effect until the watch switches between Wi-Fi and Bluetooth. Tap **Use rules** to resume sooner. Disabling rules leaves the current DNS in place.
+
+</details>
+
+<details>
+<summary><strong>Diagnostics, recovery and history</strong></summary>
+
+After a profile change, WearDNS waits for Android to confirm the DNS mode and asks the system resolver to look up `example.com` once. The time shown covers only that lookup. A successful response cannot identify the upstream DNS provider. Android’s automatic mode may use unencrypted DNS. Some phone connections do not support strict DNS-over-TLS.
+
+In Diagnostics, retry the check or restore the original DNS, the previous setting or the last working profile for the current connection type. History shows the time, network, profile, reason and result of each change. Clear it in Settings.
+
+</details>
+
+<details>
+<summary><strong>Transferring profiles, favorites and rules</strong></summary>
+
+Under **Settings → Transfer**, export or import a JSON file up to 256 KiB. If your watch has no file manager, use Bluetooth.
+
+1. On the watch, choose to send or receive via Helper and select the paired phone.
+2. In Helper, open **Transfer profiles**, choose the opposite action and select the watch. Allow access to nearby devices.
+3. Review the changes before importing. Confirming replaces the profile list, favorites and assignments, disables rules and leaves the current system DNS unchanged.
+
+</details>
 
 ## Compatibility
 
@@ -103,11 +154,26 @@ Public releases use a dedicated signing key. If the signatures differ, export pr
 |---|---|
 | Watch | Wear OS on Android 11 or later, API 30+. Firmware must allow system DNS changes |
 | Phone | Android 11+ for installation and updates via Helper |
-| Networks | Wi-Fi and Bluetooth via phone. VPN, mobile and unknown routes keep the current DNS |
+| Networks | Wi-Fi and Bluetooth via phone. VPN, mobile, mixed and unknown routes keep the current DNS |
 | Profiles | DNS-over-TLS hostname, Android automatic mode or Private DNS off |
 | Interface | English and Russian, round and rectangular screens, rotary scrolling |
 
-[Device limitations](COMPATIBILITY.md) · [Build from source](README.en.md#developer-build) · [Release notes](CHANGELOG.md)
+[Device limitations](COMPATIBILITY.md) · [Build from source](#developer-build) · [Release notes](CHANGELOG.md)
+
+## Developer build
+
+<details>
+<summary><strong>Requirements, build order and APK signing</strong></summary>
+
+The watch UI uses Wear Compose Material 3 and Navigation 3. The four project-local [Android Skills](https://github.com/android/skills) are in [`.agents/skills`](.agents/skills/). They cover Wear OS, Compose performance, Android CLI and testing. They are excluded from both APKs.
+
+Use JDK 17, Android SDK platform `platforms;android-37.0`, Build Tools 36.0.0 and the included Gradle wrapper. Set `ANDROID_HOME` or configure `sdk.dir` in a local `local.properties`.
+
+Build `:app:assembleRelease` and sign the watch APK. Supply that file to `:phone:assembleRelease -PsignedWatchApk=/path/to/WearDNS.apk` and sign the resulting Helper APK separately. Keep keys outside the project. Updates require compatible signing identities.
+
+</details>
+
+[GPL-3.0-only](LICENSE). See [licensing options](LICENSING.md).
 
 ---
 
