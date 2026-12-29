@@ -23,7 +23,7 @@
 
 <p align="center">
   For phone installation, <strong>Helper</strong> includes the watch app.<br>
-  <a href="README.en.md#install-from-an-android-phone">Installation</a> · <a href="README.en.md">User guide</a> · <a href="https://github.com/KamidashiVM/WearDNS#readme">Русский</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
+  <a href="#installation-and-activation">Installation</a> · <a href="README.en.md">User guide</a> · <a href="https://github.com/KamidashiVM/WearDNS#readme">Русский</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
 </p>
 
 ## On your wrist
@@ -42,14 +42,60 @@
 
 <sub>Home and Favorites were captured on Xiaomi Watch 2. Settings and Diagnostics were captured in a 233 × 233 dp Wear OS emulator. Screenshots show the Russian interface.</sub>
 
-## Installation
+## Installation and activation
 
-1. Install **[WearDNS Helper](https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/WearDNS-Helper.apk)** on your phone. Connect both devices to the same trusted Wi-Fi network.
-2. Enable wireless debugging on the watch and open **Pair new device**. In Helper, select the watch, verify its address and enter the pairing code.
-3. Pair and inspect the watch, then install and activate WearDNS. Turn off debugging and close Helper.
+1. Install [**WearDNS Helper**](https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/WearDNS-Helper.apk) on a phone running Android 11 or later. Connect both devices to the same trusted Wi-Fi network.
+2. On the watch, enable **Developer options → Wireless debugging**. If Developer options is hidden, tap the build number repeatedly in the watch’s software information.
+3. In Helper, tap **Find watch** and select the address shown on your watch. On the watch, tap **Pair new device**. Leave the pairing dialog open.
+4. Wait for both ports to appear. Enter the six-digit code in Helper, then tap **Pair and check → Install and grant**. Keep the code private.
+5. Wait for confirmation that installation and permission setup succeeded. Open WearDNS on the watch and disable wireless debugging. You can forget the pairing and close Helper.
+
+<details>
+<summary><strong>Watch not found or pairing code expired</strong></summary>
+
+Discovery uses mDNS. If the network blocks it, tap **Enter manually**. Read the watch’s private IPv4 address and **connection port** from the main wireless debugging screen. The **pairing port** and code appear in the pairing dialog. The ports differ and may change. After a network change, check both again. If the code expires, reopen **Pair new device** for a fresh code and pairing port.
+
+</details>
+
+<details>
+<summary><strong>Updates and access recovery</strong></summary>
+
+| Watch status | Next step |
+|---|---|
+| Older version with a matching signature | Choose **Update WearDNS** to keep your data. Grant access if prompted. |
+| Permission missing | Choose **Grant access** to restore it without reinstalling. |
+| Same or newer version with permission | Close Helper. It will keep the installed version. |
+| Connection interrupted | Pair again with a fresh code. Helper checks the installed version and permission again. |
+| Signature mismatch | Keep the installed app and use a build with the same signature, or back up your profiles before migrating. |
+| Firmware blocks permission | You can still view and edit saved profiles. Applying DNS changes requires permission. |
+
+</details>
+
+<details>
+<summary><strong>Activate on the watch without a phone</strong></summary>
+
+If WearDNS is already installed, tap **Activate** on the watch. Enable wireless debugging, note the connection port and open **Pair new device**. Keep the dialog open and return to WearDNS via Recents. Check both ports, enter the code and tap **Grant access**. Use Helper if the firmware closes the dialog or blocks local pairing.
+
+</details>
+
+<details>
+<summary><strong>Moving from a test build</strong></summary>
+
+Public releases use a dedicated signing key. If the signatures differ, export profiles under **Settings → Transfer** and confirm the backup is accessible outside the app. Disable auto switch and restore the original DNS in Diagnostics. Remove both old apps, install the public Helper and use it to install WearDNS. Import your profiles, check assignments and enable auto switch if needed.
+
+</details>
+
+<details>
+<summary><strong>Permissions and security</strong></summary>
+
+- WearDNS uses the broad `WRITE_SECURE_SETTINGS` permission only for `private_dns_mode` and `private_dns_specifier`. Granting permission leaves the current DNS unchanged.
+- [libadb-android](https://github.com/MuntashirAkon/libadb-android) does not use a conventional CA trust chain for ADB peer authentication. Use trusted Wi-Fi, verify the watch address and use a new code for each pairing. Helper accepts private IPv4 addresses. Local activation only uses 127.0.0.1.
+- Nearby device access is needed only for Bluetooth profile transfer.
+
+</details>
 
 > [!IMPORTANT]
-> WearDNS needs `WRITE_SECURE_SETTINGS` to change the system DNS mode and hostname. Before uninstalling, disable auto switch and restore the original DNS in Diagnostics.
+> Before uninstalling, disable auto switch and restore the original DNS under **Settings → Diagnostics**. Uninstalling or revoking permission leaves the current system DNS in place.
 
 ## Compatibility
 
