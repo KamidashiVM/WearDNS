@@ -78,4 +78,42 @@ class RulesTest {
         assertThrows(IllegalStateException::class.java) { f.applyDns(wifi,bt) }
         assertTrue(f.writes.isEmpty())
     }
+
+    @Test fun unchangedSettingsRequireNoWrites() {
+        val port = Fake(wifi)
+        assertEquals(wifi, port.applyDns(wifi, wifi))
+        assertTrue(port.writes.isEmpty())
+    }
+
+    @Test fun failedHostClearRestoresStrictMode() {
+        val port = object : SettingsPort {
+            var dns = wifi
+            override fun read() = dns
+            override fun put(modeKey: Boolean, value: String?): Boolean {
+                if (!modeKey) return false
+                dns = dns.copy(mode = value)
+                return true
+            }
+        }
+        assertThrows(IllegalStateException::class.java) { port.applyDns(bt, wifi) }
+        assertEquals(wifi, port.dns)
+    }
+
+    @Test fun externalChangeBetweenWritesSurvivesRollback() {
+        val external = Dns(STRICT, "other.example")
+        val port = object : SettingsPort {
+            var dns = bt
+            var writes = 0
+            override fun read() = dns
+            override fun put(modeKey: Boolean, value: String?): Boolean {
+                writes++
+                // Another settings client takes over immediately after the host write.
+                dns = external
+                return true
+            }
+        }
+        assertThrows(IllegalStateException::class.java) { port.applyDns(wifi, bt) }
+        assertEquals(1, port.writes)
+        assertEquals(external, port.dns)
+    }
 }

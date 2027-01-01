@@ -1,203 +1,216 @@
+[Русский](README.ru.md) · [Installation](#installation-and-activation) · [Compatibility](#compatibility)
+
 <p align="center">
-  <img src="docs/media/cover.svg" width="100%" alt="WearDNS — частный DNS на запястье. Главный экран на Xiaomi Watch 2">
+  <img src="docs/media/cover-en.svg" width="100%" alt="WearDNS — Private DNS on your wrist. Home with Cloudflare active and two favorite shortcuts">
 </p>
 
 <p align="center">
-  <a href="https://github.com/KamidashiVM/WearDNS/releases/tag/v1.0.0"><img src="docs/media/version.svg" height="27" alt="Версия 1.0.0"></a>
+  <a href="https://github.com/KamidashiVM/WearDNS/releases/tag/v1.0.0"><img src="docs/media/version.svg" height="27" alt="Version 1.0.0"></a>
   <img src="docs/media/wear.svg" height="27" alt="Wear OS">
   <img src="docs/media/android.svg" height="27" alt="Android 11+">
   <a href="LICENSE"><img src="docs/media/license.svg" height="27" alt="GPL-3.0-only"></a>
 </p>
 
 <p align="center">
-  <strong>Меняйте DNS одним касанием или доверьте выбор часам.</strong><br>
-  Задайте отдельные профили для Wi-Fi и подключения через телефон.<br>
-  После настройки WearDNS работает на часах самостоятельно.
+  <strong>Private DNS profiles for Wear OS</strong><br>
+  Use DNS-over-TLS on Wi-Fi and switch back to Android’s automatic mode when the watch routes traffic through your phone.<br>
+  Once configured, WearDNS runs on the watch itself.
 </p>
 
 <p align="center">
-  <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/WearDNS-Helper.apk"><img src="docs/media/helper.svg" width="225" alt="Скачать WearDNS Helper для Android"></a>
+  <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/WearDNS-Helper.apk"><img src="docs/media/helper-en.svg" width="225" alt="Download WearDNS Helper for Android"></a>
   &nbsp;
-  <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/WearDNS.apk"><img src="docs/media/watch.svg" width="214" alt="Скачать отдельный APK для часов"></a>
+  <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/WearDNS.apk"><img src="docs/media/watch-en.svg" width="214" alt="Download the standalone watch APK"></a>
 </p>
 
 <p align="center">
-  Для установки с телефона достаточно <strong>Helper</strong>. Приложение часов уже внутри.<br>
-  <a href="#установка-и-активация">Установка</a> · <a href="#руководство">Руководство</a> · <a href="#совместимость">Совместимость</a> · <a href="https://github.com/KamidashiVM/WearDNS/tree/english#readme">English</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
+  For phone installation, <strong>Helper</strong> includes the watch app.<br>
+  <a href="#installation-and-activation">Installation</a> · <a href="#user-guide">User guide</a> · <a href="#compatibility">Compatibility</a> · <a href="README.ru.md">Русский</a> · <a href="https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
 </p>
 
-## На запястье
+[Report watch compatibility](https://github.com/KamidashiVM/WearDNS/issues/new?template=compatibility.md) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [CI checks](https://github.com/KamidashiVM/WearDNS/actions/workflows/check.yml)
+
+## On your wrist
 
 <p align="center">
-  <img src="docs/media/favorites.svg" width="32%" alt="Избранное на Xiaomi Watch 2. Список профилей с кнопками изменения порядка">
-  <img src="docs/media/settings.svg" width="32%" alt="Настройки. Автосмена, избранное и диагностика">
-  <img src="docs/media/diagnostics.svg" width="32%" alt="Диагностика. Кнопка проверки DNS и сведения о текущем соединении">
+  <img src="docs/media/favorites-en.svg" width="32%" alt="Favorites with controls to reorder or remove profiles">
+  <img src="docs/media/settings-en.svg" width="32%" alt="Settings with auto switch, favorites and diagnostics">
+  <img src="docs/media/diagnostics-en.svg" width="32%" alt="Diagnostics showing the current connection and a DNS check">
 </p>
 
-**Три избранных профиля.** Активный DNS виден вверху, остальные доступны одним касанием. Удерживайте профиль, чтобы отредактировать его. Для быстрого доступа с циферблата добавьте плитку WearDNS.
+**Three favorites.** The active profile sits at the top. Tap another to switch, or hold it to edit. Add the WearDNS tile to reach your favorites from the watch face.
 
-**Свои правила для каждой сети.** Проведите от правого края влево и откройте «Автосмена». Например, дома по Wi-Fi можно использовать свой DNS, а при переходе на Bluetooth вернуть автоматический режим Android. Ручной выбор действует до смены сети или возврата к правилам.
+**A profile for each network.** Swipe left from the right edge and open Auto switch. Use your own DNS at home on Wi-Fi and Android’s automatic mode on Bluetooth. A manual selection stays in effect until the network changes or you resume the rules.
 
-**Проверка и возврат.** Нажмите на статус, чтобы увидеть домен, время ответа и состояние частного DNS в Android. Если сервер перестал отвечать, вернитесь к последнему рабочему профилю. Часы хранят 20 последних изменений.
+**Check and recover.** Tap the status to see the hostname, lookup time and Android’s Private DNS status. If the server stops responding, restore the last working profile. The watch keeps the last 20 changes.
 
-<sub>Главный экран и избранное сняты на Xiaomi Watch 2. Настройки и диагностика — в эмуляторе Wear OS, 233 × 233 dp.</sub>
+<sub>All four screens were captured in WearDNS 1.0.0 on a round Wear OS emulator (API 34, 233 × 233 dp) with the app set to English.</sub>
 
-## Установка и активация
+## Installation and activation
 
-1. Установите [**WearDNS Helper**](https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/WearDNS-Helper.apk) на телефон с Android 11+. Подключите телефон и часы к одной доверенной сети Wi-Fi.
-2. На часах откройте **Для разработчиков → Отладка по Wi-Fi** и включите её. Если меню скрыто, в сведениях о ПО несколько раз нажмите на номер сборки.
-3. В Helper нажмите **Найти часы** и выберите адрес, который видите на часах. На часах нажмите **Подключить новое устройство** и оставьте окно с кодом открытым.
-4. Дождитесь заполнения обоих портов. Введите шестизначный код в Helper и нажмите **Сопрячь и проверить → Установить и активировать**. Никому не передавайте код.
-5. Дождитесь подтверждения установки и выдачи доступа. Откройте WearDNS на часах и выключите отладку. Теперь можно удалить сопряжение в настройках отладки и закрыть Helper.
+1. Install [**WearDNS Helper**](https://github.com/KamidashiVM/WearDNS/releases/download/v1.0.0/WearDNS-Helper.apk) on a phone running Android 11 or later. Connect both devices to the same trusted Wi-Fi network.
+2. On the watch, enable **Developer options → Wireless debugging**. If Developer options is hidden, tap the build number repeatedly in the watch’s software information.
+3. In Helper, tap **Find watch** and select the address shown on your watch. On the watch, tap **Pair new device**. Leave the pairing dialog open.
+4. Wait for both ports to appear. Enter the six-digit code in Helper, then tap **Pair and check → Install and grant**. Keep the code private.
+5. Wait for confirmation that installation and permission setup succeeded. Open WearDNS on the watch and disable wireless debugging. You can forget the pairing and close Helper.
 
 <details>
-<summary><strong>Часы не найдены или код устарел</strong></summary>
+<summary><strong>Watch not found or pairing code expired</strong></summary>
 
-**Если автоматический поиск не сработал**, нажмите «Ввести вручную». IPv4 и порт подключения указаны на основном экране беспроводной отладки. Порт сопряжения и код появляются в отдельном окне. Порты разные и могут меняться. При смене сети используйте свежие значения. Автопоиск требует доступности объявлений mDNS между устройствами.
-
-Если код устарел, заново откройте «Подключить новое устройство» и введите новый код и порт сопряжения.
+Discovery uses mDNS. If the network blocks it, tap **Enter manually**. Read the watch’s private IPv4 address and **connection port** from the main wireless debugging screen. The **pairing port** and code appear in the pairing dialog. The ports differ and may change. After a network change, check both again. If the code expires, reopen **Pair new device** for a fresh code and pairing port.
 
 </details>
 
 <details>
-<summary><strong>Обновление и восстановление доступа</strong></summary>
+<summary><strong>Updates and access recovery</strong></summary>
 
-| Состояние | Что выбрать |
+| Watch status | Next step |
 |---|---|
-| Установлена старая совместимая версия | «Обновить». Данные сохраняются при совпадении подписи. Если доступа нет, выберите «Выдать доступ» |
-| Требуется только разрешение | «Выдать доступ». Приложение не переустанавливается |
-| На часах такая же или более новая версия с разрешением | Закройте помощник. Понижения версии не будет |
-| Соединение потеряно | Снова выполните сопряжение. Helper заново определит установленную версию и разрешение |
-| Подпись несовместима | Не удаляйте приложение. Используйте сборку с прежней подписью. Если старая версия поддерживает экспорт, предварительно сохраните профили |
-| Прошивка отклоняет выдачу разрешения | Доступны просмотр и редактирование загруженных профилей. Для применения системного DNS требуется разрешение |
+| Older version with a matching signature | Choose **Update WearDNS** to keep your data. Grant access if prompted. |
+| Permission missing | Choose **Grant access** to restore it without reinstalling. |
+| Same or newer version with permission | Close Helper. It will keep the installed version. |
+| Connection interrupted | Pair again with a fresh code. Helper checks the installed version and permission again. |
+| Signature mismatch | Keep the installed app and use a build with the same signature, or back up your profiles before migrating. |
+| Firmware blocks permission | You can still view and edit saved profiles. Applying DNS changes requires permission. |
 
 </details>
 
 <details>
-<summary><strong>Активация на часах без телефона</strong></summary>
+<summary><strong>Activate on the watch without a phone</strong></summary>
 
-Если WearDNS уже установлен, нажмите «Активировать». Включите отладку по Wi-Fi, запомните основной порт и откройте «Подключить новое устройство». Вернитесь в WearDNS через недавние приложения, оставив окно с кодом открытым. Сверьте оба порта, введите код и нажмите «Выдать доступ». Если прошивка закрывает окно с кодом или блокирует локальное сопряжение, воспользуйтесь Helper.
-
-</details>
-
-<details>
-<summary><strong>Переход с тестовой сборки</strong></summary>
-
-У публичного выпуска свой ключ подписи. Если Android сообщает о несовместимой подписи, сначала экспортируйте профили через «Настройки → Перенос». Отключите автосмену и восстановите исходный DNS в диагностике. Убедитесь, что резервная копия доступна вне приложения. Удалите старую версию на часах и телефоне, установите публичный Helper и через него WearDNS. После импорта проверьте назначения и включите автосмену, если она нужна.
+If WearDNS is already installed, tap **Activate** on the watch. Enable wireless debugging, note the connection port and open **Pair new device**. Keep the dialog open and return to WearDNS via Recents. Check both ports, enter the code and tap **Grant access**. Use Helper if the firmware closes the dialog or blocks local pairing.
 
 </details>
 
 <details>
-<summary><strong>Разрешения и безопасность</strong></summary>
+<summary><strong>Moving from a test build</strong></summary>
 
-- `WRITE_SECURE_SETTINGS` — широкое системное разрешение. WearDNS использует его для записи `private_dns_mode` и `private_dns_specifier`. Сама активация не изменяет DNS.
-- [libadb-android](https://github.com/MuntashirAkon/libadb-android) не использует обычную проверку цепочки доверия CA для ADB. Сверяйте адрес и используйте только доверенную локальную сеть. Телефон принимает частные IPv4, локальная активация ограничена адресом 127.0.0.1. При повторном сопряжении нужен новый код.
-- Разрешение на устройства поблизости запрашивается для переноса профилей через Bluetooth. Для обычной смены DNS оно не требуется.
+Public releases use a dedicated signing key. If the signatures differ, export profiles under **Settings → Transfer** and confirm the backup is accessible outside the app. Disable auto switch and restore the original DNS in Diagnostics. Remove both old apps, install the public Helper and use it to install WearDNS. Import your profiles, check assignments and enable auto switch if needed.
+
+</details>
+
+<details>
+<summary><strong>Permissions and security</strong></summary>
+
+- WearDNS uses the broad `WRITE_SECURE_SETTINGS` permission only for `private_dns_mode` and `private_dns_specifier`. Granting permission leaves the current DNS unchanged.
+- [libadb-android](https://github.com/MuntashirAkon/libadb-android) does not use a conventional CA trust chain for ADB peer authentication. Use trusted Wi-Fi, verify the watch address and use a new code for each pairing. Helper accepts private IPv4 addresses. Local activation only uses 127.0.0.1.
+- Nearby device access is needed only for Bluetooth profile transfer.
 
 </details>
 
 > [!IMPORTANT]
-> Перед удалением отключите автосмену и верните исходный DNS в разделе «Настройки → Диагностика» и проверьте подключение к интернету. Удаление приложения и отзыв доступа сами по себе не восстанавливают системный DNS.
+> Before uninstalling, disable auto switch and restore the original DNS under **Settings → Diagnostics**. Check that you can get online. Uninstalling or revoking permission leaves the current system DNS in place.
 
-## Руководство
+## User guide
 
-Профили, правила и данные для восстановления хранятся на часах. Учётная запись не нужна.
+Profiles, rules and recovery data stay on the watch. No account is required.
 
 <details>
-<summary><strong>Навигация, язык и сведения о приложении</strong></summary>
+<summary><strong>Navigation, language and app details</strong></summary>
 
-На главном экране видны сеть, текущий DNS и результат проверки. Чтобы открыть настройки, проведите от правого края влево или нажмите шестерёнку в конце списка. Свайп вправо возвращает на уровень выше, а на главном экране закрывает приложение. Прокручивайте список пальцем или колёсиком.
+Home shows the network, active DNS and check result. Swipe left from the right edge or tap the gear at the end of the list to open **Settings**. Swipe right to go back one level or exit from Home. Scroll with your finger or the crown.
 
-В настройках можно выбрать русский, английский или язык часов. Названия ваших профилей сохранятся. В разделе **О приложении** без интернета доступны версия и номер сборки, авторы, состояние доступа к DNS, лицензия и история версий.
+Choose English, Russian or the watch language in Settings. Your custom profile names stay the same. **Settings → About** shows the app version, build number, credits, DNS permission, license and version history offline.
 
 </details>
 
 <details>
-<summary><strong>Как изменить профиль и почему на главном экране только две кнопки</strong></summary>
+<summary><strong>Editing profiles and why Home may show only two shortcuts</strong></summary>
 
-В **Настройки → Избранное** выберите до трёх профилей, замените их или измените порядок. Если один из трёх уже активен, он показан вверху. Для переключения остаются две кнопки. Активный профиль по-прежнему в избранном. Число кнопок на плитке зависит от размера экрана. Нажмите на её заголовок, чтобы открыть приложение.
+Under **Settings → Favorites**, choose, replace or reorder up to three profiles. When one of the three is active, it appears at the top of Home. The other two appear as shortcuts. The active profile stays in Favorites. The tile adjusts the number of shortcuts to fit the screen. Tap its title to open WearDNS.
 
-Чтобы изменить профиль без применения, откройте **Все профили → Управление**. Для DNS-over-TLS укажите только имя сервера, без `https://`, порта и пути.
-
-</details>
-
-<details>
-<summary><strong>Когда срабатывает автосмена</strong></summary>
-
-В **Настройки → Автосмена** назначьте профили для Wi-Fi и Bluetooth и включите правила. WearDNS ждёт, пока часы три секунды подряд используют одно подключение для выхода в интернет. Для правила Bluetooth трафик должен идти через телефон. Одного сопряжения недостаточно.
-
-Ручной выбор действует до перехода с Wi-Fi на Bluetooth или обратно. Чтобы вернуться к автоматическому выбору раньше, нажмите **К правилам**. При отключении правил текущий DNS сохраняется.
+To edit a profile without applying it, open **All profiles → Manage**. For DNS-over-TLS, enter just the hostname, without `https://`, a port or a path.
 
 </details>
 
 <details>
-<summary><strong>Диагностика, восстановление и история</strong></summary>
+<summary><strong>When auto switch applies a rule</strong></summary>
 
-При смене профиля WearDNS ждёт подтверждения режима DNS от Android и отправляет один системный запрос к `example.com`. Время ответа относится только к этому запросу. Успешный ответ не показывает, какой оператор DNS его обработал. В режиме «Автоматически» Android может использовать незашифрованный DNS. Некоторые подключения через телефон не поддерживают строгий режим DNS-over-TLS.
+Under **Settings → Auto switch**, assign profiles to Wi-Fi and Bluetooth and enable the rules. WearDNS waits until the watch has used the same default route for three seconds. The Bluetooth rule requires an internet connection through the phone. Pairing alone won’t trigger it.
 
-В диагностике можно повторить проверку, вернуть исходный или предыдущий DNS либо последний рабочий профиль для текущего типа подключения. В истории видны время, сеть, профиль, причина и результат каждого переключения. Очистить историю можно в настройках.
+A manual choice stays in effect until the watch switches between Wi-Fi and Bluetooth. Tap **Use rules** to resume sooner. Disabling rules leaves the current DNS in place.
 
 </details>
 
 <details>
-<summary><strong>Перенос профилей, избранного и правил</strong></summary>
+<summary><strong>Diagnostics, recovery and history</strong></summary>
 
-В **Настройки → Перенос** можно сохранить или загрузить файл JSON размером до 256 КиБ. Если на часах нет файлового менеджера, используйте Bluetooth.
+After a profile change, WearDNS waits for Android to confirm the DNS mode and asks the system resolver to look up `example.com` once. The time shown covers only that lookup. A successful response cannot identify the upstream DNS provider. Android’s automatic mode may use unencrypted DNS. Some phone connections do not support strict DNS-over-TLS.
 
-1. На часах выберите отправку или получение через Helper и укажите сопряжённый телефон.
-2. В Helper откройте **Перенос профилей**, выберите обратное действие и укажите часы. Разрешите доступ к устройствам поблизости.
-3. Перед импортом просмотрите изменения. После подтверждения WearDNS заменит каталог, избранное и назначения, отключит правила и сохранит текущий системный DNS.
+In Diagnostics, retry the check or restore the original DNS, the previous setting or the last working profile for the current connection type. History shows the time, network, profile, reason and result of each change. Clear it in Settings.
 
 </details>
 
-## Совместимость
+<details>
+<summary><strong>Transferring profiles, favorites and rules</strong></summary>
 
-| Компонент | Требования и ограничения |
+Under **Settings → Transfer**, export or import a JSON file up to 256 KiB. If your watch has no file manager, use Bluetooth.
+
+1. On the watch, choose to send or receive via Helper and select the paired phone.
+2. In Helper, open **Transfer profiles**, choose the opposite action and select the watch. Allow access to nearby devices.
+3. Review the changes before importing. Confirming replaces the profile list, favorites and assignments, disables rules and leaves the current system DNS unchanged.
+
+</details>
+
+## Compatibility
+
+| Environment | Evidence | What it covers |
+|---|---|---|
+| Xiaomi Watch 2 | [Russian gallery](README.ru.md#на-запястье) | Home and Favorites screenshots only |
+| Wear OS emulator, API 34 | Visual checks | Round 192, 225 and 233 dp, rectangular 204 × 228 dp, English and Russian at 100% and 130% font scale |
+| Robolectric, API 30, 33 and 34 | [UI tests](app/src/test/java/ru/wear/dns/CompatibilityTest.kt) | Profile navigation and editor controls on three screen configurations |
+| Robolectric, API 35 | [Language test](app/src/test/java/ru/wear/dns/CompatibilityTest.kt) | Switching to Russian preserves profiles on a 225 dp round screen |
+
+Firmware can affect pairing, permission grants and route detection. [Share a result](https://github.com/KamidashiVM/WearDNS/issues/new?template=compatibility.md) for the steps you tried, even if they all worked.
+
+### Requirements
+
+| Component | Requirements and limitations |
 |---|---|
-| Часы | Wear OS на Android 11 и новее (API 30+). Устройство должно поддерживать `android.hardware.type.watch`. Чтение и изменение частного DNS зависят от прошивки |
-| Телефон | Android 11+ для установки и обновлений через Helper. Нужны беспроводная отладка на часах и общая доверенная сеть Wi-Fi |
-| Сети | Автосмена работает, когда часы определяют основное подключение по Wi-Fi или Bluetooth через телефон. При VPN, мобильной сети, смешанном или неизвестном маршруте DNS сохраняется |
-| Профили | Домен DNS-over-TLS, автоматический режим Android или отключение частного DNS |
-| Интерфейс | Русский и английский, круглые и прямоугольные экраны, прокрутка колёсиком |
+| Watch | Wear OS on Android 11 or later (API 30+) with the `android.hardware.type.watch` feature. Firmware determines whether WearDNS can read and change Private DNS |
+| Phone | Android 11+ for installation and updates via Helper. Both devices must share a trusted Wi-Fi network. Enable wireless debugging on the watch during setup |
+| Networks | Auto switch requires an identifiable default route over Wi-Fi or Bluetooth via the phone. VPN, cellular, mixed and unknown routes keep the current DNS |
+| Profiles | DNS-over-TLS hostname, Android automatic mode or Private DNS off |
+| Interface | English and Russian, round and rectangular screens, rotary scrolling |
 
 <details>
-<summary><strong>Ограничения прошивок, подключения и переноса</strong></summary>
+<summary><strong>Firmware, connectivity and transfer limitations</strong></summary>
 
-- **Установка.** Если поиск по mDNS недоступен, введите в Helper частный IPv4-адрес часов и оба порта вручную.
-- **Активация на часах.** WearDNS должен быть уже установлен. Окно сопряжения должно оставаться активным при переключении приложений. Если прошивка закрывает его или блокирует локальное подключение к `127.0.0.1`, используйте Helper.
-- **Автосмена.** Если прошивка скрывает подключение через телефон, WearDNS сохраняет текущий DNS. Некоторые прошивки ограничивают перезапуск фоновой службы.
-- **Перенос.** Выберите файл через системное окно или запустите передачу между сопряжёнными устройствами по Bluetooth Classic (RFCOMM). На новых версиях Android для Bluetooth нужен доступ к устройствам поблизости.
-- **Плитка.** Нужна поддержка плиток Wear OS. Число кнопок зависит от размера экрана. Без плитки все функции доступны в приложении.
+- **Installation.** If mDNS discovery fails, enter the watch’s private IPv4 address and both ports manually in Helper.
+- **On-watch activation.** WearDNS must already be installed. The pairing dialog must stay active when switching apps. Use Helper if the firmware closes the dialog or blocks loopback connections to `127.0.0.1`.
+- **Auto switch.** If the firmware hides the phone proxy, WearDNS keeps the current DNS. Some devices restrict background service restarts.
+- **Transfer.** Use the system file picker or start a Bluetooth Classic (RFCOMM) transfer between paired devices. Recent Android versions require nearby device access for Bluetooth transfer.
+- **Tile.** A compatible Wear OS tile host is required. The layout adapts to the available space. All app features work without the tile.
 
 </details>
 
-<details>
-<summary><strong>Что проверено в версии 1.0.0</strong></summary>
+[Build from source](#developer-build) · [Release notes](CHANGELOG.md)
 
-- **Эмуляторы Wear OS, API 34.** Круглые экраны 192 × 192, 225 × 225 и 233 × 233 dp, прямоугольный 204 × 228 dp. Интерфейс проверяли на русском и английском при масштабе шрифта 100% и 130%.
-- **Обновление.** Публичные APK подписаны отдельным ключом. Android не установит их поверх тестовой сборки с подписью разработчика. Перед удалением экспортируйте профили и восстановите исходный DNS в диагностике.
+## Developer build
+
+<details>
+<summary><strong>Requirements, build order and APK signing</strong></summary>
+
+The watch UI uses Wear Compose Material 3 and Navigation 3. The four project-local [Android Skills](https://github.com/android/skills) are in [`.agents/skills`](.agents/skills/). They cover Wear OS, Compose performance, Android CLI and testing. They are excluded from both APKs.
+
+Use JDK 17, Android SDK platform `platforms;android-37.0`, Build Tools 36.0.0 and the included Gradle wrapper. Set `ANDROID_HOME` or configure `sdk.dir` in a local `local.properties`.
+
+Build `:app:assembleRelease` and sign the watch APK. Supply that file to `:phone:assembleRelease -PsignedWatchApk=/path/to/WearDNS.apk` and sign the resulting Helper APK separately. Keep keys outside the project. Updates require compatible signing identities.
+
+The watch module uses JUnit 4. DNS rule tests use a fake settings interface. Compose UI tests with Robolectric cover navigation, editing, localization and credits. Run them with the Gradle wrapper using `./gradlew :app:testDebugUnitTest`.
 
 </details>
 
-[Исходники и сборка](#сборка-для-разработчика) · [История версий](CHANGELOG.md)
-
-## Сборка для разработчика
-
-<details>
-<summary><strong>Зависимости, порядок сборки и подпись APK</strong></summary>
-
-Интерфейс часов построен на Wear Compose Material 3 и Navigation 3. В [`.agents/skills`](.agents/skills/) находятся четыре официальных [Android Skills](https://github.com/android/skills) для Wear OS, оптимизации Compose, Android CLI и тестирования. В APK они не входят.
-
-Используйте JDK 17, Android SDK с платформой `platforms;android-37.0`, Build Tools 36.0.0 и Gradle Wrapper проекта. Задайте `ANDROID_HOME` или `sdk.dir` в локальном `local.properties`.
-
-Соберите `:app:assembleRelease`, подпишите APK часов, затем соберите `:phone:assembleRelease -PsignedWatchApk=/path/to/WearDNS.apk` и отдельно подпишите Helper. Храните ключи вне проекта. Для обновления сохраняйте подпись каждого приложения.
-
-В модуле часов 22 теста JUnit 4. Для проверки правил DNS используется имитация системных настроек. Тесты Compose UI с Robolectric проверяют навигацию, редактирование, локализацию и сведения об авторах. Запуск через Gradle Wrapper — `./gradlew :app:testDebugUnitTest`.
-
-</details>
-
-[GPL-3.0-only](LICENSE). Условия отдельных интеграций описаны в [LICENSING.md](LICENSING.md).
+[GPL-3.0-only](LICENSE). See [licensing options](LICENSING.md).
 
 ---
 
-Автор идеи — [KamidashiVM](https://github.com/KamidashiVM) · Разработка — ChatGPT и [Codex](https://github.com/codex)
+Original idea by [KamidashiVM](https://github.com/KamidashiVM) · Developed with ChatGPT and [Codex](https://openai.com/codex/)
+
+## Установка и активация
+
+[Установка, обновление и переход с тестовой сборки](README.ru.md#установка-и-активация) · [Руководство](README.ru.md#руководство)
+
+## Совместимость
+
+[Требования, проверенные экраны и ограничения прошивок](README.ru.md#совместимость)
