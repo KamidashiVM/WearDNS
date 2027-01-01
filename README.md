@@ -11,8 +11,8 @@
 
 <p align="center">
   <strong>Switch DNS with a tap, or let your watch choose.</strong><br>
-  Set separate profiles for Wi-Fi and your phone’s Bluetooth connection.<br>
-  Once configured, WearDNS runs on the watch itself.
+  <strong>Custom DNS currently works only over Wi-Fi.</strong><br>
+  We’re working on a fix for Bluetooth connections through your phone.
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 
 **Three favorites.** The active profile sits at the top. Tap another to switch, or hold it to edit. Add the WearDNS tile to reach your favorites from the watch face.
 
-**A profile for each network.** Swipe left from the right edge and open Auto switch. Use your own DNS at home on Wi-Fi and Android’s automatic mode on Bluetooth. A manual selection stays in effect until the network changes or you resume the rules.
+**Switch back to Automatic on Bluetooth.** Swipe left from the right edge and open **Auto switch**. Choose your DNS profile for Wi-Fi and **Automatic** for Bluetooth. This lets Android handle DNS when your watch uses your phone’s connection.
 
 **Check and recover.** Tap the status to see the hostname, lookup time and Android’s Private DNS status. If the server stops responding, restore the last working profile. The watch keeps the last 20 changes.
 
@@ -122,7 +122,7 @@ To edit a profile without applying it, open **All profiles → Manage**. For DNS
 <details>
 <summary><strong>When auto switch applies a rule</strong></summary>
 
-Under **Settings → Auto switch**, assign profiles to Wi-Fi and Bluetooth and enable the rules. WearDNS waits until the watch has used the same default route for three seconds. The Bluetooth rule requires an internet connection through the phone. Pairing alone won’t trigger it.
+Enable the rules under **Settings → Auto switch**. WearDNS applies a rule after three seconds on the same connection. The Bluetooth rule requires internet access through the phone. Pairing alone won’t trigger it.
 
 A manual choice stays in effect until the watch switches between Wi-Fi and Bluetooth. Tap **Use rules** to resume sooner. Disabling rules leaves the current DNS in place.
 
@@ -154,7 +154,7 @@ Under **Settings → Transfer**, export or import a JSON file up to 256 KiB. If 
 |---|---|
 | Watch | Wear OS on Android 11 or later (API 30+) with the `android.hardware.type.watch` feature. Firmware determines whether WearDNS can read and change Private DNS |
 | Phone | Android 11+ for installation and updates via Helper. Both devices must share a trusted Wi-Fi network. Enable wireless debugging on the watch during setup |
-| Networks | Auto switch requires an identifiable default route over Wi-Fi or Bluetooth via the phone. VPN, cellular, mixed and unknown routes keep the current DNS |
+| Networks | Custom DNS works only over Wi-Fi. Over Bluetooth, use **Automatic** until the fix is ready. Bluetooth profile transfers still work. VPN, cellular, mixed and unknown routes keep the current DNS |
 | Profiles | DNS-over-TLS hostname, Android automatic mode or Private DNS off |
 | Interface | English and Russian, round and rectangular screens, rotary scrolling |
 
